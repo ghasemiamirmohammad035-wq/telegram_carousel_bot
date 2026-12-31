@@ -65,7 +65,8 @@ async def send_post(
     post: PendingPost,
     position: str,
 ) -> None:
-
+destination = CHANNEL_ID if chat_id == ADMIN_ID else chat_id
+    
     if len(post.file_ids) == 1 and not post.body and not post.caption:
         await bot.send_photo(chat_id, post.file_ids[0])
         return
