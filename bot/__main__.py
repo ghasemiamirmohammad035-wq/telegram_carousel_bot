@@ -24,6 +24,9 @@ from bot.pending import PendingPost, merge_pending
 
 logger = logging.getLogger(__name__)
 
+ADMIN_ID = int(os.environ["ADMIN_ID"])
+CHANNEL_ID = os.environ["CHANNEL_ID"]
+
 ASK_TEXT = "📝 Send the post text, or skip it."
 ASK_POSITION = "📍 Where should the text go?"
 
