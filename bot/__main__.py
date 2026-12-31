@@ -59,21 +59,22 @@ POSITION_KEYBOARD = InlineKeyboardMarkup(
 )
 
 
+
 async def send_post(
     bot: Bot,
     chat_id: int,
     post: PendingPost,
     position: str,
 ) -> None:
-destination = CHANNEL_ID if chat_id == ADMIN_ID else chat_id
-    
+    destination = CHANNEL_ID if chat_id == ADMIN_ID else chat_id
+
     if len(post.file_ids) == 1 and not post.body and not post.caption:
-        await bot.send_photo(chat_id, post.file_ids[0])
+        await bot.send_photo(destination, post.file_ids[0])
         return
 
     try:
         await bot.send_rich_message(
-            chat_id,
+            destination,
             rich_message=post_message(
                 post.file_ids,
                 post.caption,
@@ -81,7 +82,6 @@ destination = CHANNEL_ID if chat_id == ADMIN_ID else chat_id
                 position,
             ),
         )
-
     except TelegramBadRequest as e:
         logger.warning(
             "Rich post rejected (%s), falling back to media group",
@@ -95,7 +95,7 @@ destination = CHANNEL_ID if chat_id == ADMIN_ID else chat_id
         for album in build_albums(post.file_ids):
             if len(album) == 1:
                 await bot.send_photo(
-                    chat_id,
+                    destination,
                     album[0],
                     caption=caption,
                     parse_mode="HTML",
@@ -110,7 +110,7 @@ destination = CHANNEL_ID if chat_id == ADMIN_ID else chat_id
                     for i, file_id in enumerate(album)
                 ]
 
-                await bot.send_media_group(chat_id, media)
+                await bot.send_media_group(destination, media)
 
             caption = None
 
